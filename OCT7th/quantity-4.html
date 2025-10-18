@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Q4 – Quantity Selection</title>
+<style>
+body{font-family:Poppins,sans-serif;background:#f4f4f4;padding:20px;}
+.book{background:#fff;padding:15px;margin:10px;display:inline-block;width:220px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+</style>
+</head>
+<body>
+<h2>🛒 Add Books with Quantity</h2>
+<div id="bookList"></div>
+<h3>Cart:</h3>
+<div id="cart"></div>
+<p id="total"></p>
+
+<script>
+const books=[
+  {id:1,title:"Atomic Habits",price:499},
+  {id:2,title:"Deep Work",price:549}
+];
+let cart=[];
+
+function displayBooks(){
+  const div=document.getElementById("bookList");
+  div.innerHTML="";
+  books.forEach(b=>{
+    div.innerHTML+=`
+      <div class="book">
+        <h3>${b.title}</h3>
+        <p>₹${b.price}</p>
+        <label>Qty:</label>
+        <select id="qty-${b.id}">
+          ${[1,2,3,4,5].map(q=>`<option value="${q}">${q}</option>`).join('')}
+        </select>
+        <button onclick="addToCart(${b.id})">Add</button>
+      </div>`;
+  });
+}
+
+function addToCart(id){
+  const book=books.find(b=>b.id===id);
+  const qty=parseInt(document.getElementById(`qty-${id}`).value);
+  const existing=cart.find(i=>i.id===id);
+  if(existing){existing.qty+=qty;}else{cart.push({...book,qty});}
+  displayCart();
+}
+
+function displayCart(){
+  const div=document.getElementById("cart");
+  div.innerHTML="";
+  let total=0;
+  cart.forEach(i=>{
+    div.innerHTML+=`<p>${i.title} — ₹${i.price} × ${i.qty} = ₹${i.price*i.qty}</p>`;
+    total+=i.price*i.qty;
+  });
+  document.getElementById("total").textContent=`Total: ₹${total}`;
+}
+displayBooks();
+</script>
+</body>
+</html>

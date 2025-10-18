@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Q2 – Search Books</title>
+<style>
+body{font-family:Poppins,sans-serif;background:#f4f4f4;padding:20px;}
+#searchBar{padding:10px;width:60%;border-radius:8px;border:1px solid #aaa;}
+.book{background:white;padding:10px;border-radius:8px;margin:10px;display:inline-block;width:200px;vertical-align:top;box-shadow:0 1px 6px rgba(0,0,0,0.1);}
+</style>
+</head>
+<body>
+<h2>🔍 Search Books by Title or Author</h2>
+<input id="searchBar" placeholder="Type here...">
+<div id="bookList"></div>
+
+<script>
+const books=[
+  {title:"Atomic Habits",author:"James Clear"},
+  {title:"The Alchemist",author:"Paulo Coelho"},
+  {title:"Deep Work",author:"Cal Newport"},
+  {title:"Rich Dad Poor Dad",author:"Robert Kiyosaki"}
+];
+
+function display(list){
+  const div=document.getElementById("bookList");
+  div.innerHTML="";
+  list.forEach(b=>{
+    div.innerHTML+=`<div class="book"><h4>${b.title}</h4><p>${b.author}</p></div>`;
+  });
+}
+display(books);
+
+document.getElementById("searchBar").addEventListener("input",e=>{
+  const q=e.target.value.toLowerCase();
+  const filtered=books.filter(b=>b.title.toLowerCase().includes(q)||b.author.toLowerCase().includes(q));
+  display(filtered);
+});
+</script>
+</body>
+</html>

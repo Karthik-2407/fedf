@@ -1,0 +1,66 @@
+<mxfile>
+  <diagram name="Neural Network" id="network1">
+    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Input Neurons -->
+        <mxCell id="input1" value="x1" style="ellipse;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="input2" value="x2" style="ellipse;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="200" width="50" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Hidden Neurons -->
+        <mxCell id="hidden1" value="h1" style="ellipse;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="200" y="80" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="hidden2" value="h2" style="ellipse;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="200" y="160" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="hidden3" value="h3" style="ellipse;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="200" y="240" width="50" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Output Neuron -->
+        <mxCell id="output1" value="y" style="ellipse;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="360" y="160" width="50" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Connections Input -> Hidden -->
+        <mxCell id="e1" edge="1" parent="1" source="input1" target="hidden1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="input1" target="hidden2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="input1" target="hidden3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="input2" target="hidden1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="input2" target="hidden2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="input2" target="hidden3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Connections Hidden -> Output -->
+        <mxCell id="e7" edge="1" parent="1" source="hidden1" target="output1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="hidden2" target="output1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="hidden3" target="output1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

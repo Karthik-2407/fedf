@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Q3 – Discount Feature</title>
+<style>
+body{font-family:Poppins,sans-serif;background:#f4f4f4;padding:20px;}
+input,button{padding:8px;margin:5px;}
+#discountMessage{color:green;}
+</style>
+</head>
+<body>
+<h2>💸 Apply Discount Coupon</h2>
+<p>Cart Total: ₹<span id="cartTotal">1000</span></p>
+<input type="text" id="couponCode" placeholder="Enter coupon code">
+<button onclick="applyDiscount()">Apply</button>
+<p id="discountMessage"></p>
+<h3 id="finalTotal"></h3>
+
+<script>
+let total=1000;
+let discount=0;
+
+function applyDiscount(){
+  const code=document.getElementById("couponCode").value.trim();
+  if(code==="SAVE10"){
+    discount=0.1;
+    document.getElementById("discountMessage").textContent="Coupon applied! 10% off ✅";
+  }else{
+    discount=0;
+    document.getElementById("discountMessage").textContent="Invalid code ❌";
+  }
+  const newTotal=total-(total*discount);
+  document.getElementById("finalTotal").textContent=`Final Total: ₹${newTotal.toFixed(2)}`;
+}
+</script>
+</body>
+</html>

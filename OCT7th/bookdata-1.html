@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Q1 – Enhancing Book Data</title>
+<style>
+  body { font-family: Poppins, sans-serif; background:#f4f4f4; padding:20px; }
+  .book { background:#fff; border-radius:10px; padding:15px; margin:10px;
+          box-shadow:0 2px 6px rgba(0,0,0,0.1); width:220px; display:inline-block; vertical-align:top; }
+  img { width:100%; border-radius:8px; }
+</style>
+</head>
+<body>
+<h2>📚 Enhanced Book Details</h2>
+<div id="bookList"></div>
+
+<script>
+const books = [
+  {id:1,title:"Atomic Habits",author:"James Clear",price:499,genre:"Self-Help",year:2018,rating:4.8,cover:"https://m.media-amazon.com/images/I/81wgcld4wxL.jpg"},
+  {id:2,title:"The Alchemist",author:"Paulo Coelho",price:399,genre:"Fiction",year:1988,rating:4.5,cover:"https://m.media-amazon.com/images/I/71aFt4+OTOL.jpg"}
+];
+
+function displayBooks() {
+  const list=document.getElementById("bookList");
+  list.innerHTML="";
+  books.forEach(b=>{
+    list.innerHTML+=`
+      <div class="book">
+        <img src="${b.cover}">
+        <h3>${b.title}</h3>
+        <p><b>Author:</b> ${b.author}</p>
+        <p><b>Genre:</b> ${b.genre}</p>
+        <p><b>Year:</b> ${b.year}</p>
+        <p><b>Rating:</b> ⭐${b.rating}</p>
+        <p><b>Price:</b> ₹${b.price}</p>
+      </div>`;
+  });
+}
+displayBooks();
+</script>
+</body>
+</html>
